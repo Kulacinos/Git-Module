@@ -5,3 +5,10 @@ if (Input.GetKey(KeyCode.DownArrow)) rb.AddForce(0, 0, -forwardsForce * Time.del
 if (Input.GetKey(KeyCode.LeftArrow)) rb.AddForce(-sidewaysForce * Time.deltaTime, 0, 0, ForceMode.VelocityChange);
 if (Input.GetKey(KeyCode.RightArrow)) rb.AddForce(sidewaysForce * Time.deltaTime, 0, 0, ForceMode.VelocityChange);
 }
+
+void Update() {
+MovePlayer();
+if (Input.GetKey(KeyCode.W)) transform.position += Vector3.forward * speed * Time.deltaTime;
+if (Input.GetKey(KeyCode.S)) transform.position += Vector3.back * speed * Time.deltaTime;
+if (Input.GetKey(KeyCode.A)) transform.position += Vector3.left * speed * Time.deltaTime;
+}
